@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨提示</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffb3d9);
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .tip-popup {
+            position: fixed;
+            padding: 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            max-width: 200px;
+            z-index: 1000;
+            animation: fadeIn 0.2s ease-out;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .tip-popup:hover {
+            transform: scale(1.05);
+        }
+        
+        .tip-header {
+            padding: 10px 16px;
+            font-weight: bold;
+            font-size: 14px;
+            color: white;
+            text-align: center;
+            background-color: inherit;
+            opacity: 0.9;
+        }
+        
+        .tip-content {
+            padding: 12px 16px;
+            font-size: 15px;
+            background-color: white;
+            text-align: center;
+        }
+        
+        /* 颜色池 */
+        .color-1 { background-color: #87CEEB; }
+        .color-2 { background-color: #98FB98; }
+        .color-3 { background-color: #DDA0DD; }
+        .color-4 { background-color: #F0E68C; }
+        .color-5 { background-color: #FFA07A; }
+        .color-6 { background-color: #20B2AA; }
+        .color-7 { background-color: #B0E0E6; }
+        .color-8 { background-color: #FFDEAD; }
+        .color-9 { background-color: #D8BFD8; }
+        .color-10 { background-color: #FFB6C1; }
+    </style>
+</head>
+<body>
+    <script>
+        const tips = [
+            "冬至快乐小童宝宝", "小童宝宝天天开心", "世界上最好的小童宝宝",
+            "平平安安", "很开心遇见你", "我爱你",
+            "我想你了", "法考上岸", "高数100分", "我会一直陪着你",
+            "可爱的小童宝宝", "我最喜欢小小童", "越来越漂亮", "心想事成",
+            "今天也要想我o", "记得按时吃饭","小童宝宝最厉害了","你是我的小太阳",
+            "小童宝宝么么哒","爱你三千遍","乖乖的小童宝宝","你是我最珍贵的礼物",
+            "晚安胖胖","早上好小小童","健健康康","盖好被子别着凉","乖乖吃饭o"
+        ];
+
+        let popupId = 0;
+        const colorClasses = Array.from({length: 10}, (_, i) => `color-${i + 1}`);
+
+        function createRandomPopup() {
+            const tip = tips[Math.floor(Math.random() * tips.length)];
+            
+            const popup = document.createElement('div');
+            popup.className = 'tip-popup';
+            popup.id = `popup-${popupId++}`;
+            
+            const randomColorClass = colorClasses[Math.floor(Math.random() * colorClasses.length)];
+            popup.classList.add(randomColorClass);
+            
+            popup.innerHTML = `
+                <div class="tip-header">温馨提示</div>
+                <div class="tip-content">${tip}</div>
+            `;
+            
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const maxPopupWidth = 200;
+            const maxPopupHeight = 150;
+
+            const randomX = Math.random() * Math.max(0, screenWidth - maxPopupWidth);
+            const randomY = Math.random() * Math.max(0, screenHeight - maxPopupHeight);
+
+            popup.style.left = randomX + 'px';
+            popup.style.top = randomY + 'px';
+            
+            document.body.appendChild(popup);
+            
+            // 点击关闭
+            popup.addEventListener('click', () => {
+                popup.style.opacity = 0;
+                setTimeout(() => popup.remove(), 200);
+            });
+        }
+
+        function startProgram() {
+            // 无限生成弹窗，直到关闭页面
+            setInterval(() => {
+                const popupCount = Math.floor(Math.random() * 2) + 1; // 1或2个
+                for (let i = 0; i < popupCount; i++) {
+                    setTimeout(() => createRandomPopup(), i * 50);
+                }
+            }, 200);
+        }
+
+        startProgram();
+    </script>
+</body>
+</html>
